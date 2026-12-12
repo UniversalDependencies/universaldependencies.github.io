@@ -93,70 +93,366 @@
 </tr>
 </table>
 
-<p>Voice is a feature of verbs in Pāli.</p>
+<p>What Western grammarians call <code class="language-plaintext highlighter-rouge">Voice</code> combines three different features of Pāli verbs: causativity (<em>kārita</em>), passivity (<em>kamma-vācaka</em>), and reflexivity (<em>attanopada</em>).</p>
 
-<h3 id="act-active-voice"><a name="Act"><code class="language-plaintext highlighter-rouge">Act</code></a>: active voice</h3>
+<p>Because <code class="language-plaintext highlighter-rouge">Voice</code> conflates three independent features of Pāli verbs, <code class="language-plaintext highlighter-rouge">Voice</code> values can stack up to three deep.
+For example, in this sentence about an elephant in MN 125:</p>
 
-<p>In Pāli, the active voice is traditionally called <em>parassapada</em> (“a word for another”). The subject of the verb is the doer of the action (agent), and the object (in accusative) is typically affected by the action (patient).</p>
+<p><em>So āneñjaṃ kāraṇaṃ <b>kāriyamāno</b> […] na soṇḍaṃ copeti.</em></p>
+<blockquote>
+  <p><b>Being made to do</b> the imperturbable task […] he does not cause his trunk to stir.</p>
+</blockquote>
+
+<p>This participle, <em>kāriyamāno</em>, receives <code class="language-plaintext highlighter-rouge">Voice=Cau,Mid,Pass</code> for having causative and passive suffixes as well as a middle conjugation.
+Note that the finite verb at the end of this sentence, <em>copeti</em> “causes to stir,” would receive simply <code class="language-plaintext highlighter-rouge">Voice=Cau</code> for its causative suffix, as explained below.</p>
+
+<p>This means that multiple <code class="language-plaintext highlighter-rouge">Voice</code> values represent an intersection of features.
+For the above example, <code class="language-plaintext highlighter-rouge">Voice=Cau,Mid,Pass</code> means “causative (stem <em>kār-</em>) AND middle (ending <em>-māno</em>) AND passive (infix <em>-iya-</em>).”
+Note that this is different from multiple <code class="language-plaintext highlighter-rouge">Case</code> values (e.g. <code class="language-plaintext highlighter-rouge">Case=Dat,Gen</code>) which represent a union of possibilities (“dative OR genitive”).</p>
+
+<p>Causativity and passivity are expressed via modification of the verbal stem.
+Reflexivity, here called “the middle voice,” is expressed via the <em>attanopada</em> (as opposed to the <em>parassapada</em>) set of personal endings on finite verbs and participles.</p>
+
+<p>“Active voice” in English writing about Pāli grammar is ambiguous. It can refer to either:</p>
+
+<ul>
+  <li>a verb whose stem lacks a passive marker—what Pāli grammarians call <em>kattu-vācaka</em> (“agent-describing”), as opposed to passive <em>kamma-vācaka</em> (“object-describing”); or</li>
+  <li>a verb whose personal endings are non-medial—what Pāli grammarians call <em>parassapada</em> (“a word for another”), as opposed to the middle <em>attanopada</em> (“a word for oneself”).</li>
+</ul>
+
+<p>As such, we here avoid the term “active” and use the unambiguous Pāli grammatical terms.</p>
+
+<p>Infinitives and absolutives in Pāli have only the stem and no personal endings, so they cannot have <em>parassapada</em> or <em>attanopada</em> endings, but they can have causative and/or passive stems.</p>
+
+<h2 id="voice-values">Voice Values</h2>
+
+<h3 id="cau-causative-voice"><a name="Cau"><code class="language-plaintext highlighter-rouge">Cau</code></a>: causative voice</h3>
+
+<p>The causative voice is used to mean that the subject <em>caused</em> someone else to do the action.</p>
+
+<p>In Pāli, causatives are formed by adding the causative suffixes (<em>-e-</em>, <em>-aya-</em>, <em>-āpe-</em>, or <em>-āpaya-</em>) after the verbal root.
+Because it is added to the verbal root, all <code class="language-plaintext highlighter-rouge">VerbForm</code> values in Pāli can get the causative voice added to their other <code class="language-plaintext highlighter-rouge">Voice</code> features (if any).</p>
 
 <h4 id="examples">Examples</h4>
 
 <ul>
-  <li><em>Dāso odanaṃ <b>pacati</b></em> “The servant <b>cooks</b> the rice.”</li>
-  <li><em>Tassa etad <b>ahosi</b></em> “This <b>occurred</b> to him.”</li>
-  <li><em>Na vatthaṁ ratanaṁ <b>makkheti</b></em> “The cloth doesn’t <b>smear</b> the jewel.”</li>
-  <li><em>Buddho loke <b>udapādi</b></em> “A Buddha <b>arose</b> in the world.”</li>
-</ul>
-
-<h3 id="mid-middle-voice"><a name="Mid"><code class="language-plaintext highlighter-rouge">Mid</code></a>: middle voice</h3>
-
-<p>In Pāli, the middle voice is traditionally called <em>attanopada</em> (“a word for one’s self”). It signifies an action performed by the subject reflexively: that is, for their own benefit.</p>
-
-<h4 id="examples-1">Examples</h4>
-
-<ul>
-  <li><em><b>Jāyate</b></em> “He is born”</li>
-  <li><em>So <b>jiyyetha</b></em> “He may, himself, grow old.”</li>
-  <li><em>Pecca so <b>labhate</b> sukhaṁ</em> “After death, he <b>obtains for himself</b> happiness.”</li>
-</ul>
-
-<h3 id="pass-passive-voice"><a name="Pass"><code class="language-plaintext highlighter-rouge">Pass</code></a>: passive voice</h3>
-
-<p>The passive voice indicates that the subject of the verb is affected by the action (patient). In Pāli, the passive base is generally formed by adding the suffix <em>-ya-</em> or <em>-īya-</em> to the verbal root, and the agent of the action (if present) is typically put in the Instrumental case.</p>
-
-<h4 id="examples-2">Examples</h4>
-
-<ul>
-  <li><em>Cittaṃ <b>vimucci</b></em> “The mind <b>was freed</b>.”</li>
-  <li><em>Odano <b>paccati</b></em> “The rice <b>is cooking</b>.” (Passive <em>-cya-</em> = <em>-cca-</em> lets us know that the rice is being cooked, not doing the cooking!)</li>
-</ul>
-
-<h3 id="cau-causative-voice"><a name="Cau"><code class="language-plaintext highlighter-rouge">Cau</code></a>: causative voice</h3>
-
-<p>The causative voice is used to mean that the subject of the sentence <em>caused</em> someone else to do the action. In Pāli, causatives are formed by adding the causative infixes (<em>-e-</em>, <em>-aya-</em>, <em>-āpe-</em>, or <em>-āpaya-</em>) after the verbal root.</p>
-
-<h4 id="examples-3">Examples</h4>
-
-<ul>
-  <li><em>Sapathañca maṁ <b>kāresi</b></em> “She <b>made</b> me <b>swear</b> an oath.”</li>
-  <li><em>Te Vipassī Bhagavā dhammiyā kathāya <b>sandassesi</b></em> “The Blessed One Vipassī <b>caused</b> them <b>to see accordingly</b> by speaking about the Dhamma.”</li>
+  <li><em>Sapathañca maṃ <b>kāresi</b></em>
+    <ul>
+      <li>She <b>made</b> me <b>swear</b> an oath.</li>
+    </ul>
+  </li>
+  <li><em>Te vipassī bhagavā dhammiyā kathāya <b>sandassesi</b></em>
+    <ul>
+      <li>The Blessed One Vipassī <b>caused</b> them <b>to see accordingly</b> by speaking about the Dhamma.</li>
+    </ul>
+  </li>
 </ul>
 
 <h3 id="caucau-double-causative-voice"><a name="CauCau"><code class="language-plaintext highlighter-rouge">CauCau</code></a>: double causative voice</h3>
 
-<p>Pāli exhibits a distinct double causative voice where some causative verbs have come to mean actions that you can have someone else do.</p>
+<p>Pāli exhibits a distinct double causative voice where some causative verbs have come to mean actions that you can then have someone else do.</p>
 
-<p>It is constructed by attaching a second causative infix (typically <em>-āpe-</em>) to a verb base that is already in a causative form (typically with <em>-e-</em>). It denotes an action where a first party causes a second party to get a third party to do something.</p>
+<p>It is constructed by attaching a second causative suffix (typically <em>-āpe-</em>) to a verb base that is already in a causative form (typically with <em>-e-</em>). Stereotypically, it denotes an action where a first party causes a second party to get a third party to do something, however in most cases its meaning is not different from the simple causative.</p>
+
+<p>Every verb in Pāli either gets <code class="language-plaintext highlighter-rouge">Cau</code>, <code class="language-plaintext highlighter-rouge">CauCau</code>, or neither (positively indicating that it is non-causative).</p>
+
+<h4 id="examples-1">Examples</h4>
+
+<ul>
+  <li><em><b>ropāpeti</b></em> : has [someone] plant [a plant]
+    <ul>
+      <li>From <em>√ruh</em> “to grow” → causative <em>ropeti</em> “causes to grow = plants” → double causative <em>ropāpeti</em> = “gets someone to plant”.</li>
+    </ul>
+  </li>
+  <li><em>Rājaputto ca purohitaputto ca yānāni <b>yojāpetvā</b> yānehi niyyiṃsu</em>
+    <ul>
+      <li>The prince and the high priest’s son, <b>having had</b> the carriages <b>yoked</b>, set out by carriage.</li>
+      <li><em>yuñjati</em> “joins” → <em>yojeti</em> “causes to join = harnesses” → <em>yojāpeti</em> “causes [others] to harness”</li>
+    </ul>
+  </li>
+</ul>
+
+<h3 id="pass-passive-voice"><a name="Pass"><code class="language-plaintext highlighter-rouge">Pass</code></a>: passive voice</h3>
+
+<p>The passive voice in Pāli typically indicates that the subject of the verb is affected by the action. These are called <em>kamma-vācaka</em> (“object-describing”) passives, in contrast to non-passive <em>kattu-vācaka</em> (“agent-describing”) forms.
+With intransitive (<em>akammaka</em>) verbs and occasionally with transitives, however, the passive merely “describes [the subject’s] state of being” (<em>bhāva-vācaka</em>).</p>
+
+<p>In Pāli, the passive is generally formed by adding the suffix <em>-ya-</em>, <em>-iya-</em>, or <em>-īya-</em> to the verbal stem.
+The agent of the action (if present) is typically put in the Instrumental case.</p>
+
+<p>All verbs in Pāli get <code class="language-plaintext highlighter-rouge">Voice=Pass</code> if their stem contains the passive suffix or if they are passive participles. The absence of this feature on a verb indicates that it is not passive.</p>
+
+<h4 id="examples-2">Examples</h4>
+
+<ul>
+  <li><em>Cittaṃ <b>vimucci</b></em>
+    <ul>
+      <li>The mind <b>was freed</b>.</li>
+    </ul>
+  </li>
+  <li><em>Odano <b>paccati</b></em>
+    <ul>
+      <li>The rice <b>is cooking</b>.</li>
+    </ul>
+  </li>
+  <li><em><b>Yuttāni</b> te yānāni</em>
+    <ul>
+      <li>The chariots <b>are yoked</b>.</li>
+    </ul>
+  </li>
+</ul>
+
+<p>Note how, in the first two examples, the passive <em>*-cy-</em> became double <em>-cc-</em> through assimilation.</p>
+
+<h3 id="mid-middle-voice"><a name="Mid"><code class="language-plaintext highlighter-rouge">Mid</code></a>: middle voice</h3>
+
+<p>Often having <em>-māna-</em> in participles or ending in <em>-e</em> in present finite verbs, the middle voice in Pāli has its own set of verbal suffixes, too complicated to fully enumerate here.</p>
+
+<p>The middle voice, traditionally called <em>attanopada</em> (“a word for oneself”), prototypically signifies an action performed autobenefactively—for the subject’s own benefit.
+This distinction is frequently neutralized in Pāli, however, where the middle voice is somewhat rare and lexicalized.</p>
+
+<h4 id="examples-3">Examples</h4>
+
+<ul>
+  <li><em>Pecca so <b>labhate</b> sukhaṃ</em>
+    <ul>
+      <li>After death, he <b>obtains [for himself]</b> happiness.</li>
+    </ul>
+  </li>
+  <li><em>Ekāsanabhojanaṃ tumhepi <b>bhuñjamānā</b> appābādhataṃ sañjānissatha</em>
+    <ul>
+      <li><b>Enjoying for yourselves</b> [= consuming] food in a single sitting, you too will find health.</li>
+    </ul>
+  </li>
+</ul>
+
+<h3 id="act-active-voice"><a name="Act"><code class="language-plaintext highlighter-rouge">Act</code></a>: active voice</h3>
+
+<p>In Pāli, <em>parassapada</em> (“a word for another”) verbs have their own set of conjugations distinct from the middle voice.</p>
+
+<p>Finite verbs and participles not tagged with any other <code class="language-plaintext highlighter-rouge">Voice</code> receive <code class="language-plaintext highlighter-rouge">Act</code> to ensure that all finite verbs and participles have some <code class="language-plaintext highlighter-rouge">Voice</code> value.</p>
 
 <h4 id="examples-4">Examples</h4>
 
 <ul>
-  <li><em><b>ropāpeti</b></em> “has [someone] plant [a plant]”
-(From <em>√ruh</em> “to grow” → causative <em>ropeti</em> “causes to grow / plants” → double causative <em>ropāpeti</em> = “gets someone to plant”).</li>
-  <li><em><b>kārāpeti</b></em> “causes to get (something) done”
-(From <em>karoti</em> “to do” → causative <em>kāreti</em> “has [something] done [by another]” → double causative <em>kārāpeti</em> “causes [someone] to have [something] done”).</li>
-  <li><em>Rājaputto ca purohitaputto ca yānāni <b>yojāpetvā</b> yānehi niyyiṁsu</em> “The prince and the high priest’s son, <b>having had</b> the carriages <b>yolked</b>, set out by carriage.” (<em>yuñjati</em> “joins” → <em>yojeti</em> “causes to join = harnesses” → <em>yojāpeti</em> “causes [others] to harness”)</li>
+  <li><em>Dāso odanaṃ <b>pacati</b></em>
+    <ul>
+      <li>The servant <b>cooks</b> the rice.</li>
+    </ul>
+  </li>
+  <li><em>Tassa etad <b>ahosi</b></em>
+    <ul>
+      <li>This <b>occurred</b> to him.</li>
+    </ul>
+  </li>
+  <li><em><b>Gacchanto</b> vā gacchāmīti pajānāti</em>
+    <ul>
+      <li>When <b>going</b>, one understands “I am going.”</li>
+    </ul>
+  </li>
 </ul>
+
+<h2 id="notes-on-specific-verbforms">Notes on Specific VerbForms</h2>
+
+<p>To illustrate the above rules, here are some tables showing the appropriate <code class="language-plaintext highlighter-rouge">Voice</code> values to use for different forms of the verb <em>√kar</em> (“to do”).</p>
+
+<p>Purely theoretical forms of <em>√kar</em> not attested in the Pāli Canon but included here for illustrative purposes are marked with a superscript asterisk <sup>*</sup>.</p>
+
+<h3 id="finite-verbs"><span id="fins">Finite Verbs</span></h3>
+
+<p>Finite verbs (<code class="language-plaintext highlighter-rouge">VerbForm=Fin</code>) can combine all three <code class="language-plaintext highlighter-rouge">Voice</code> axes. Because <code class="language-plaintext highlighter-rouge">Act</code> is only assigned when no other <code class="language-plaintext highlighter-rouge">Voice</code> is present, <em>parassapada</em> endings are left unmarked whenever <code class="language-plaintext highlighter-rouge">Cau</code>, <code class="language-plaintext highlighter-rouge">CauCau</code>, or <code class="language-plaintext highlighter-rouge">Pass</code> are tagged.</p>
+
+<p>Example paradigm using <em>√kar</em> (“to do”, 3rd sg. present):</p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="text-align: left">Derivation</th>
+      <th style="text-align: left">Passive</th>
+      <th style="text-align: left"><em>Parassapada</em>, <em>-ti</em></th>
+      <th style="text-align: left"><em>Attanopada</em>, <em>-te</em></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left"><strong>Simplex</strong></td>
+      <td style="text-align: left"><strong><em>No</em></strong></td>
+      <td style="text-align: left"><em>karoti</em> (<code class="language-plaintext highlighter-rouge">Voice=Act</code>)</td>
+      <td style="text-align: left"><em>kurute</em> (<code class="language-plaintext highlighter-rouge">Voice=Mid</code>)</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><strong>Simplex</strong></td>
+      <td style="text-align: left"><strong><em>Yes</em></strong></td>
+      <td style="text-align: left"><em>karīyati</em> (<code class="language-plaintext highlighter-rouge">Voice=Pass</code>)</td>
+      <td style="text-align: left"><em>karīyate</em> (<code class="language-plaintext highlighter-rouge">Voice=Mid,Pass</code>)</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><strong>Causative</strong></td>
+      <td style="text-align: left"><strong><em>No</em></strong></td>
+      <td style="text-align: left"><em>kāreti</em> (<code class="language-plaintext highlighter-rouge">Voice=Cau</code>)</td>
+      <td style="text-align: left"><em>kārayate</em> (<code class="language-plaintext highlighter-rouge">Voice=Cau,Mid</code>)</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><strong>Causative</strong></td>
+      <td style="text-align: left"><strong><em>Yes</em></strong></td>
+      <td style="text-align: left"><sup>*</sup><em>kārīyati</em> (<code class="language-plaintext highlighter-rouge">Voice=Cau,Pass</code>)</td>
+      <td style="text-align: left"><sup>*</sup><em>kārīyate</em> (<code class="language-plaintext highlighter-rouge">Voice=Cau,Mid,Pass</code>)</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><strong>Double Causative</strong></td>
+      <td style="text-align: left"><strong><em>No</em></strong></td>
+      <td style="text-align: left"><em>kārāpeti</em> (<code class="language-plaintext highlighter-rouge">Voice=CauCau</code>)</td>
+      <td style="text-align: left"><sup>*</sup><em>kārāpayate</em> (<code class="language-plaintext highlighter-rouge">Voice=CauCau,Mid</code>)</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><strong>Double Causative</strong></td>
+      <td style="text-align: left"><strong><em>Yes</em></strong></td>
+      <td style="text-align: left"><sup>*</sup><em>kārāpīyati</em> (<code class="language-plaintext highlighter-rouge">Voice=CauCau,Pass</code>)</td>
+      <td style="text-align: left"><sup>*</sup><em>kārāpīyate</em> (<code class="language-plaintext highlighter-rouge">Voice=CauCau,Mid,Pass</code>)</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="participles"><span id="parts">Participles</span></h3>
+
+<h4 id="present-participles">Present Participles</h4>
+
+<p>Present participles (<code class="language-plaintext highlighter-rouge">Tense=Pres|VerbForm=Part</code>) mark middle with <em>-māna</em> (vs <em>-nta</em>). Passive stems almost always take <em>-māna</em> (<code class="language-plaintext highlighter-rouge">Voice=Mid,Pass</code>), though rare simplex passive <em>-nta</em> participles carrying <code class="language-plaintext highlighter-rouge">Pass</code> without <code class="language-plaintext highlighter-rouge">Mid</code>, such as <em>dhariyanta</em> “being held”, do occur. Causative passive <em>-nta</em> participles do not exist, however.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="text-align: left">Derivation</th>
+      <th style="text-align: left">Passive</th>
+      <th style="text-align: left"><em>Parassapada</em>, <em>-nta</em></th>
+      <th style="text-align: left"><em>Attanopada</em>, <em>-māna</em></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left"><strong>Simplex</strong></td>
+      <td style="text-align: left"><strong><em>No</em></strong></td>
+      <td style="text-align: left"><em>karonto</em> (<code class="language-plaintext highlighter-rouge">Voice=Act</code>)</td>
+      <td style="text-align: left"><em>kurumāno</em> (<code class="language-plaintext highlighter-rouge">Voice=Mid</code>)</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><strong>Simplex</strong></td>
+      <td style="text-align: left"><strong><em>Yes</em></strong></td>
+      <td style="text-align: left"><sup>*</sup><em>karīyanto</em> (<code class="language-plaintext highlighter-rouge">Voice=Pass</code>)</td>
+      <td style="text-align: left"><em>karīyamāno</em> (<code class="language-plaintext highlighter-rouge">Voice=Mid,Pass</code>)</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><strong>Causative</strong></td>
+      <td style="text-align: left"><strong><em>No</em></strong></td>
+      <td style="text-align: left"><em>kārento</em> (<code class="language-plaintext highlighter-rouge">Voice=Cau</code>)</td>
+      <td style="text-align: left"><em>kārayamāno</em> (<code class="language-plaintext highlighter-rouge">Voice=Cau,Mid</code>)</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><strong>Causative</strong></td>
+      <td style="text-align: left"><strong><em>Yes</em></strong></td>
+      <td style="text-align: left"><em>N/A</em></td>
+      <td style="text-align: left"><em>kāriyamāno</em> (<code class="language-plaintext highlighter-rouge">Voice=Cau,Mid,Pass</code>)</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><strong>Double Causative</strong></td>
+      <td style="text-align: left"><strong><em>No</em></strong></td>
+      <td style="text-align: left"><em>kārāpento</em> (<code class="language-plaintext highlighter-rouge">Voice=CauCau</code>)</td>
+      <td style="text-align: left"><sup>*</sup><em>kārāpayamāno</em> (<code class="language-plaintext highlighter-rouge">Voice=CauCau,Mid</code>)</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><strong>Double Causative</strong></td>
+      <td style="text-align: left"><strong><em>Yes</em></strong></td>
+      <td style="text-align: left"><em>N/A</em></td>
+      <td style="text-align: left"><em>kārāpiyamāno</em> (<code class="language-plaintext highlighter-rouge">Voice=CauCau,Mid,Pass</code>)</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="past-and-future-participles">Past and Future Participles</h4>
+
+<p>We follow the Indological tradition of calling verbal adjectives in <em>-ta</em> / <em>-na</em> “past passive participles” (ppp) and calling gerundives “future passive participles” (fpp).
+All such passive participles (<em>nisinna</em> “sat”, <em>ṭhita</em> “stood”, <em>gata</em> “gone”, etc.) receive <code class="language-plaintext highlighter-rouge">Voice=Pass</code> regardless of their semantics.</p>
+
+<p>Adjectives in <em>-tāvī</em> / <em>-tavant</em> such as <em>vusitavā</em> (“has lived”) or <em>bhuttāvī</em> (“has eaten”) are the “past active participles,” as they are “active” in both senses of the word, being both non-passive and non-medial.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="text-align: left">Form</th>
+      <th style="text-align: left">Simplex</th>
+      <th style="text-align: left">Causative</th>
+      <th style="text-align: left">Double Causative</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left"><strong>Past Passive Participle (<em>-ta</em> / <em>-na</em>)</strong></td>
+      <td style="text-align: left"><em>kata</em> (<code class="language-plaintext highlighter-rouge">Voice=Pass</code>)</td>
+      <td style="text-align: left"><em>kārita</em> (<code class="language-plaintext highlighter-rouge">Voice=Cau,Pass</code>)</td>
+      <td style="text-align: left"><em>kārāpita</em> (<code class="language-plaintext highlighter-rouge">Voice=CauCau,Pass</code>)</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><strong>Past Active Participle (<em>-tavant</em> / <em>-tāvī</em>)</strong></td>
+      <td style="text-align: left"><em>katāvī</em> (<code class="language-plaintext highlighter-rouge">Voice=Act</code>)</td>
+      <td style="text-align: left"><em><sup>*</sup>kāritavant</em> (<code class="language-plaintext highlighter-rouge">Voice=Cau</code>)</td>
+      <td style="text-align: left"><sup>*</sup><em>kārāpitavant</em> (<code class="language-plaintext highlighter-rouge">Voice=CauCau</code>)</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><strong>Future Passive Participle (<em>-tabba</em> / <em>-anīya</em>)</strong></td>
+      <td style="text-align: left"><em>kātabba</em> (<code class="language-plaintext highlighter-rouge">Voice=Pass</code>)</td>
+      <td style="text-align: left"><em>kāretabba</em> (<code class="language-plaintext highlighter-rouge">Voice=Cau,Pass</code>)</td>
+      <td style="text-align: left"><em>kārāpetabba</em> (<code class="language-plaintext highlighter-rouge">Voice=CauCau,Pass</code>)</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="infinitives-and-absolutives"><span id="nonfins">Infinitives and Absolutives</span></h3>
+
+<p>Infinitives (<code class="language-plaintext highlighter-rouge">VerbForm=Inf</code>) and absolutives (<code class="language-plaintext highlighter-rouge">VerbForm=Conv</code>) never take <code class="language-plaintext highlighter-rouge">Act</code> or <code class="language-plaintext highlighter-rouge">Mid</code>. When a form has neither a causative nor a passive stem, the <code class="language-plaintext highlighter-rouge">Voice</code> feature is omitted (<code class="language-plaintext highlighter-rouge">_</code>).</p>
+
+<p>Passive infinitives and absolutives do occur in Pāli—mostly on verbs with assimilated <em>-ya-</em> passive stems, e.g., <em>vimuccituṃ</em> (“to be freed”), <em>ḍayhituṃ</em> (“to be burned”), <em>paccitvā</em> (“having been cooked”), <em>aṭṭīyitvā</em> (“having been troubled”)—though none are attested for <em>√kar</em>. Note that non-passive infinitives like <em>kātuṃ</em> are frequently used with passive sense (e.g., <em>na sakkā kātuṃ</em> “cannot be done”), but remain untagged (<code class="language-plaintext highlighter-rouge">_</code>) since they lack passive morphology.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="text-align: left">Form</th>
+      <th style="text-align: left">Passive</th>
+      <th style="text-align: left">Simplex</th>
+      <th style="text-align: left">Causative</th>
+      <th style="text-align: left">Double Causative</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left"><strong>Infinitive</strong></td>
+      <td style="text-align: left"><strong><em>No</em></strong></td>
+      <td style="text-align: left"><em>kātuṃ</em> (<code class="language-plaintext highlighter-rouge">_</code>)</td>
+      <td style="text-align: left"><em>kāretuṃ</em> (<code class="language-plaintext highlighter-rouge">Voice=Cau</code>)</td>
+      <td style="text-align: left"><em>kārāpetuṃ</em> (<code class="language-plaintext highlighter-rouge">Voice=CauCau</code>)</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><strong>Infinitive</strong></td>
+      <td style="text-align: left"><strong><em>Yes</em></strong></td>
+      <td style="text-align: left"><sup>*</sup><em>karīyituṃ</em> (<code class="language-plaintext highlighter-rouge">Voice=Pass</code>)</td>
+      <td style="text-align: left"><sup>*</sup><em>kārīyituṃ</em> (<code class="language-plaintext highlighter-rouge">Voice=Cau,Pass</code>)</td>
+      <td style="text-align: left"><sup>*</sup><em>kārāpīyituṃ</em> (<code class="language-plaintext highlighter-rouge">Voice=CauCau,Pass</code>)</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><strong>Absolutive</strong></td>
+      <td style="text-align: left"><strong><em>No</em></strong></td>
+      <td style="text-align: left"><em>katvā</em> (<code class="language-plaintext highlighter-rouge">_</code>)</td>
+      <td style="text-align: left"><em>kāretvā</em> (<code class="language-plaintext highlighter-rouge">Voice=Cau</code>)</td>
+      <td style="text-align: left"><em>kārāpetvā</em> (<code class="language-plaintext highlighter-rouge">Voice=CauCau</code>)</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><strong>Absolutive</strong></td>
+      <td style="text-align: left"><strong><em>Yes</em></strong></td>
+      <td style="text-align: left"><sup>*</sup><em>karīyitvā</em> (<code class="language-plaintext highlighter-rouge">Voice=Pass</code>)</td>
+      <td style="text-align: left"><sup>*</sup><em>kārīyitvā</em> (<code class="language-plaintext highlighter-rouge">Voice=Cau,Pass</code>)</td>
+      <td style="text-align: left"><sup>*</sup><em>kārāpīyitvā</em> (<code class="language-plaintext highlighter-rouge">Voice=CauCau,Pass</code>)</td>
+    </tr>
+  </tbody>
+</table>
 
 <!-- Interlanguage links updated Út 10. listopadu 2026, 22:38:08 CET -->
 

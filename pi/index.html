@@ -193,7 +193,7 @@ Forms of the verb <em>atthi</em> (<em>amhi</em>, <em>atthu</em>, <em>santi</em>,
 
 <p>Lemmas are always lowercase, even for proper nouns.</p>
 
-<p>Substantives and adjectives should get the stem form as their lemma. For example, <em>bhikkhave</em> gets the lemma <code class="language-plaintext highlighter-rouge">bhikkhu</code>, <em>rasso</em> the lemma <code class="language-plaintext highlighter-rouge">rassa</code>, <em>rāja</em> the lemma <code class="language-plaintext highlighter-rouge">rājan</code>, <em>itthiyā</em> <code class="language-plaintext highlighter-rouge">itthī</code>, <em>bhagavato</em> <code class="language-plaintext highlighter-rouge">bhagavant</code>, <em>ceto</em> <code class="language-plaintext highlighter-rouge">cetas</code>, <em>agārisu</em> <code class="language-plaintext highlighter-rouge">agārin</code>, etc.</p>
+<p>Substantives and adjectives should get the stem form as their lemma. For example, <em>bhikkhave</em> gets the lemma <code class="language-plaintext highlighter-rouge">bhikkhu</code>, <em>rasso</em> the lemma <code class="language-plaintext highlighter-rouge">rassa</code>, <em>rāja</em> the lemma <code class="language-plaintext highlighter-rouge">rājan</code>, <em>itthiyā</em> <code class="language-plaintext highlighter-rouge">itthī</code>, <em>bhaginī</em> <code class="language-plaintext highlighter-rouge">bhagin</code>, <em>bhagavato</em> <code class="language-plaintext highlighter-rouge">bhagavant</code>, <em>ceto</em> <code class="language-plaintext highlighter-rouge">cetas</code>, <em>agārisu</em> <code class="language-plaintext highlighter-rouge">agārin</code>, etc.</p>
 
 <p>For personal pronouns, collapse the cases down to the nominative. For example, <em>amhākaṃ</em> gets <em>mayaṃ</em> and <em>te</em> gets <em>tvaṃ</em>. Keep first and second, singular and plural separate.</p>
 
@@ -216,7 +216,7 @@ Use <code class="language-plaintext highlighter-rouge">kiṃ</code> for all form
 
 <p>Some forms in Pāli are ambiguous. For example, a feminine noun of the <code class="language-plaintext highlighter-rouge">-ā</code> class with a <code class="language-plaintext highlighter-rouge">-āya</code> suffix might be Singular Instrumental, Ablative, Genitive, Dative, or Locative! When <code class="language-plaintext highlighter-rouge">Case</code> can be inferred from context, feel free to mark only the semantically correct case.  If multiple parses are reasonable in a given context, list the plausible values in alphabetical order, separated by commas (e.g. if you have an <em>-āya</em> noun, and all but instrumental are reasonable parses, mark it <code class="language-plaintext highlighter-rouge">Case=Abl,Dat,Gen,Loc|Gender=Fem|Number=Sing</code>, though such cases should be exceedingly rare).</p>
 
-<p>Non-final members of compounds don’t get any features apart from numbers (e.g. <em>ekanavuti</em>, “ninety one”) which get <code class="language-plaintext highlighter-rouge">NumType</code>, pronouns (e.g. <em>aññamaññaṃ</em>, “one-another”) which need a <code class="language-plaintext highlighter-rouge">PronType</code>, <em>na</em> which gets <code class="language-plaintext highlighter-rouge">Polarity=Neg</code>, and participles, which keep their verbal features (<code class="language-plaintext highlighter-rouge">Tense</code>, <code class="language-plaintext highlighter-rouge">VerbForm</code>, and <code class="language-plaintext highlighter-rouge">Voice</code>).
+<p>Non-final members of compounds don’t get any features apart from numbers (e.g. <em>ekanavuti</em>, “ninety one”) which get <code class="language-plaintext highlighter-rouge">NumType</code>, pronouns (e.g. <em>aññamaññaṃ</em>, “one-another”) which need a <code class="language-plaintext highlighter-rouge">PronType</code> (and <code class="language-plaintext highlighter-rouge">Person</code> for e.g. <em>mamaṅkārā</em>=”my-making”), <em>na</em> which gets <code class="language-plaintext highlighter-rouge">Polarity=Neg</code>, and participles, which keep their verbal features (<code class="language-plaintext highlighter-rouge">Tense</code>, <code class="language-plaintext highlighter-rouge">VerbForm</code>, and <code class="language-plaintext highlighter-rouge">Voice</code>).
 Declined, non-final compound members like <em>manasi</em> (“in mind”) in <em>manasikāra</em> (lit. “making-in-mind”, “observing”) indicate that this is lexicalized (etymological) and not a true compound and thus shouldn’t get a multiword token at all.</p>
 
 <h4 id="nouns">Nouns</h4>
@@ -227,11 +227,11 @@ Declined, non-final compound members like <em>manasi</em> (“in mind”) in <em
 
 <h4 id="verbs">Verbs</h4>
 
+<p>See <a href="feat/Voice.html">the Voice page</a> for details on how to annotate Voice features of Pāli verbs.</p>
+
 <h5 id="finite-verbs">Finite Verbs</h5>
 
-<p>Finite verbs should have the <code class="language-plaintext highlighter-rouge">VerbForm=Fin</code> along with <code class="language-plaintext highlighter-rouge">Mood</code>, <code class="language-plaintext highlighter-rouge">Tense</code>, <code class="language-plaintext highlighter-rouge">Person</code>, <code class="language-plaintext highlighter-rouge">Number</code>, and <code class="language-plaintext highlighter-rouge">Voice</code>.</p>
-
-<p>UD Pāli supports the custom, double causative (<code class="language-plaintext highlighter-rouge">Voice=CauCau</code>) voice. See <a href="feat/Voice.html">Voice</a> for details.</p>
+<p>Finite verbs have the <code class="language-plaintext highlighter-rouge">VerbForm=Fin</code> along with <code class="language-plaintext highlighter-rouge">Mood</code>, <code class="language-plaintext highlighter-rouge">Tense</code>, <code class="language-plaintext highlighter-rouge">Person</code>, <code class="language-plaintext highlighter-rouge">Number</code>, and <a href="feat/Voice.html#fins"><code class="language-plaintext highlighter-rouge">Voice</code></a>.</p>
 
 <h5 id="absolutives">Absolutives</h5>
 
@@ -246,12 +246,9 @@ Declined, non-final compound members like <em>manasi</em> (“in mind”) in <em
 <p>Participles in Pāli are <code class="language-plaintext highlighter-rouge">VERB</code>s with the following <code class="language-plaintext highlighter-rouge">FEATS</code>:</p>
 <ul>
   <li><code class="language-plaintext highlighter-rouge">VerbForm=Part</code></li>
-  <li><code class="language-plaintext highlighter-rouge">Voice=Pass</code> (e.g. <em>abhisambuddho</em>, “fully awakened”) or <code class="language-plaintext highlighter-rouge">Voice=Act</code> (e.g. <em>bhuttavantaṃ</em>, “has eaten”) as morphologically appropriate.</li>
   <li>Full nominal agreement features (<code class="language-plaintext highlighter-rouge">Case</code>, <code class="language-plaintext highlighter-rouge">Gender</code>, <code class="language-plaintext highlighter-rouge">Number</code>)</li>
+  <li><a href="feat/Voice.html#parts">Voice</a></li>
 </ul>
-
-<p>We follow the indological tradition of calling verbal adjectives in <em>-ta</em> / <em>-na</em> “past passive participles” (ppp). All such past passive participles (<em>nisinna</em>, “sat”; <em>ṭhita</em>, “stood”, etc) are <code class="language-plaintext highlighter-rouge">Voice=Pass</code> regardless of their semantics.
-Adjectives in <em>-tāvī</em> / <em>-tavant</em> such as <em>vusitavā</em> (“has lived”) or <em>bhuttāvī</em> (“has eaten”) are the true <code class="language-plaintext highlighter-rouge">Voice=Act</code> past participles.</p>
 
 <h5 id="injunctives">Injunctives</h5>
 
