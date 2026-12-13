@@ -1,0 +1,450 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en-GB" xml:lang="en-GB" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8"/>
+    <title>Bodo UD</title>
+    <link rel="icon" href="https://universaldependencies.org/logos/logo-ud.png" type="image/png">
+    <link rel="root" href=""/> <!-- for JS -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.4.0/css/font-awesome.min.css">
+    <link rel="stylesheet" type="text/css" href="../css/jquery-ui-redmond.css"/>
+    <link rel="stylesheet" type="text/css" href="../css/style.css"/>
+    <link rel="stylesheet" type="text/css" href="../css/style-vis.css"/>
+    <link rel="stylesheet" type="text/css" href="../css/hint.css"/>
+    <script type="text/javascript" src="../lib/ext/head.load.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/anchor-js/3.2.2/anchor.min.js"></script>
+    <script>document.addEventListener("DOMContentLoaded", function(event) {anchors.add();});</script>
+    <!-- Set up this custom Google search at https://programmablesearchengine.google.com/controlpanel/overview?cx=001145188882102106025%3Adl1mehhcgbo
+         or try it at https://cse.google.com/cse?cx=001145188882102106025%3Adl1mehhcgbo -->
+    <!-- DZ 2021-01-22: I am temporarily hiding the search field to find out whether it slows down loading of the title page.
+         DZ 2025-11-18: Turning it on again (the homepage is slow anyway, because of other factors). -->
+    <script>
+      (function() {
+        var cx = '001145188882102106025:dl1mehhcgbo';
+        var gcse = document.createElement('script');
+        gcse.type = 'text/javascript';
+        gcse.async = true;
+        gcse.src = 'https://cse.google.com/cse.js?cx=' + cx;
+        var s = document.getElementsByTagName('script')[0];
+        s.parentNode.insertBefore(gcse, s);
+      })();
+    </script>
+
+
+  </head>
+  <body>
+    <div id="main" class="center">
+
+      <div id="hp-header">
+        <table width="100%"><tr><td width="50%">
+          <span class="header-text"><a href="http://universaldependencies.org/#language-brx">home</a></span>
+
+          <span class="header-text"><a href="https://github.com/universaldependencies/docs/edit/pages-source/_brx/index.md" target="#">edit page</a></span>
+          <span class="header-text"><a href="https://github.com/universaldependencies/docs/issues">issue tracker</a></span>
+        </td><td>
+          <gcse:search></gcse:search>
+        </td></tr></table>
+      </div>
+
+      <hr/>
+
+      
+      <div class="v2complete">
+        This page pertains to UD version 2.
+      </div>
+      
+
+      <div id="content">
+        <noscript>
+          <div id="noscript">
+            It appears that you have Javascript disabled.
+            Please consider enabling Javascript for this page to see the visualizations.
+          </div>
+        </noscript>
+
+        <!-- The content may include scripts and styles, hence we must load the shared libraries before the content. -->
+        <script type="text/javascript">
+            console.time('loading libraries');
+            var root = '../'; // filled in by jekyll
+            head.js(
+                // External libraries
+                // DZ: Copied from embedding.html. I don't know which one is needed for what, so I'm currently keeping them all.
+                root + 'lib/ext/jquery.min.js',
+                root + 'lib/ext/jquery.svg.min.js',
+                root + 'lib/ext/jquery.svgdom.min.js',
+                root + 'lib/ext/jquery.timeago.js',
+                root + 'lib/ext/jquery-ui.min.js',
+                root + 'lib/ext/waypoints.min.js',
+                root + 'lib/ext/jquery.address.min.js'
+            );
+        </script>
+        <h1 id="ud-for-bodo-">UD for Bodo <span class="flagspan"><img class="flag" src="../../flags/svg/IN.svg" /></span></h1>
+
+<p>Bodo (also Boro; ISO 639-3 <code class="language-plaintext highlighter-rouge">brx</code>) is a Sino-Tibetan language of the Bodo-Garo group, spoken mainly in Assam, India, and one of the 22 scheduled languages of India. It is written in Devanagari. Bodo is agglutinative and verb-final (SOV). Case, number, tense, aspect, mood, negation and discourse particles are all expressed by affixes, which can stack.</p>
+
+<h2 id="tokenization-and-word-segmentation">Tokenization and Word Segmentation</h2>
+
+<ul>
+  <li>Words are delimited by whitespace and punctuation. The text is never changed: a spelling or spacing that differs from the standard is kept as written.</li>
+  <li>Suffixes stay inside the word, including the focus, emphasis and question particles (-बो, -नो, -सो, -मा, -हाय, -ना and others). They are not split off as separate syntactic words. Their meaning goes into features (see <a href="feat/Clitic.html">Clitic</a> and <code class="language-plaintext highlighter-rouge">Mood=Int</code>).</li>
+  <li>The only multiword tokens are the complementiser दि “that” when it is written joined to the word before it. The token is split into the host word and दि (SCONJ, <code class="language-plaintext highlighter-rouge">mark</code>).</li>
+  <li>Hyphenated and slashed tokens (गाव-गाव, बार/गोब्राब) stay one word.</li>
+  <li>When a particle that is normally a suffix is written as a separate word (for example emphatic नो after an imperative, or plural फोरा after a bracket), the text’s two tokens are kept, and the detached part is tagged PART.</li>
+  <li>There are no words with spaces.</li>
+</ul>
+
+<h2 id="morphology">Morphology</h2>
+
+<h3 id="lemmas">Lemmas</h3>
+
+<ul>
+  <li>The lemma is the bare dictionary form of the same word class, spelled as the main entry of the Bodo lexicon. Variant and non-standard spellings keep their form but take the main-entry spelling as lemma.</li>
+  <li>Inflectional suffixes go into features: नायबायना “did (you) see?” → lemma नाइ “see”, <code class="language-plaintext highlighter-rouge">Mood=Int|Tense=Past|VerbForm=Fin</code>.</li>
+  <li>A suffix that changes the word class makes a new lemma. For example, adverbs in -ऐ (मोजाङै “well”) and adjectives in -थावना are their own lemmas.</li>
+  <li>Serial-verb (V2) and modal derivational suffixes (-फै, -हर, -लां, -जेन, -थार, -सार and others) are taken off the lemma. They get no feature, with three exceptions: -बाव and -फिन “again” give <code class="language-plaintext highlighter-rouge">Aspect=Iter</code>, productive causative -हो gives <code class="language-plaintext highlighter-rouge">Voice=Cau</code>, and verbal -थाव “might” gives <code class="language-plaintext highlighter-rouge">Mood=Pot</code>. Verbs where such a suffix is lexicalised with its own meaning (खुंजेन “begin”, जागायजेन “inaugurate”, फैफिन “come back”) keep it in the lemma.</li>
+  <li>Misspelled words keep their form, take the intended word as lemma, and get <code class="language-plaintext highlighter-rouge">Typo=Yes</code>.</li>
+</ul>
+
+<h3 id="tags">Tags</h3>
+
+<ul>
+  <li>All 17 UPOS tags are available. SYM is rare. X is used for URLs and similar strings.</li>
+  <li><strong>NOUN / PROPN:</strong> common nouns and names. Acronyms are NOUN or PROPN with <code class="language-plaintext highlighter-rouge">Abbr=Yes</code>. Foreign-language titles (for example Hindi film titles) are PROPN with <code class="language-plaintext highlighter-rouge">Foreign=Yes</code>.</li>
+  <li><strong>PRON vs DET:</strong> a demonstrative, quantifier or question word before a noun is DET, with <code class="language-plaintext highlighter-rouge">det</code> (माबा प्लेन “any plans?”, गासै भारत “all of India”). The same word standing on its own is PRON (बेयो “this one”).</li>
+  <li><strong>NUM:</strong> cardinal numbers, including the fused classifier + numeral words such as सानथाम “three days” (lemma = the whole word). Ordinals (स्निथि “seventh”, 4थि) are ADJ with <code class="language-plaintext highlighter-rouge">NumType=Ord</code>. A classifier written apart from the numeral is NOUN with <code class="language-plaintext highlighter-rouge">clf</code>.</li>
+  <li><strong>ADP:</strong> postpositions written as separate words (महरै “in the form of”, बायदि “like”, अनगायै “except”, लोगो “with”). Case suffixes are not separate words.</li>
+  <li><strong>AUX:</strong> Bodo has no copula. Equational clauses have no verb. AUX is used only for these auxiliaries:
+    <ul>
+      <li>था in V-बाय था “keep on V-ing”</li>
+      <li>दं in V-गासिनो दं “is V-ing” and converb + दं “be in a state of V-ing”</li>
+      <li>जा in the periphrastic passive V-नाय जा (<code class="language-plaintext highlighter-rouge">aux:pass</code>) and in epistemic जानांगौ “must (have)”</li>
+      <li>खा in खालाम खाबाय “have done”</li>
+    </ul>
+  </li>
+  <li><strong>ADJ:</strong> adjectives. Adjectives that take verbal tense suffixes (गोजोनबाय “became peaceful”) are VERB.</li>
+  <li><strong>VERB:</strong> lexical verbs, including the existential/locational verb दं “be present, exist, have” and its suppletive negative गैया “not exist”. दं is a defective stative verb: it takes tense (दंमोन past, दंगोन future, दंफायो present), the conditional converb (दङब्ला) and question and clitic suffixes, but no negative (गैया is used instead) and no imperative. Unlike other verbs, its bare form is present indicative (<code class="language-plaintext highlighter-rouge">Tense=Pres|VerbForm=Fin</code>), not imperative.</li>
+  <li><strong>ADV:</strong> adverbs, including the derived -ऐ adverbs.</li>
+  <li><strong>PART:</strong> discourse and confirmation particles (होमब्ला “right?”, दा), the negative imperative दा when written separately, approximative सो, and detached suffixes (see Tokenization).</li>
+  <li><strong>SCONJ:</strong> दि “that”, मानोना “because”, जेब्ला “when”, जेरै “as” when it introduces a clause.</li>
+  <li><strong>CCONJ:</strong> आरो “and”, नाथाय “but”, ना “or”.</li>
+  <li><strong>INTJ:</strong> greetings and interjections (खुलुमबाय, ओइ “hi”, हा हा).</li>
+  <li><strong>Verbal nouns and participles:</strong> verbs in -नाय stay VERB. With a case suffix, or as a predicate, they are <code class="language-plaintext highlighter-rouge">VerbForm=Vnoun</code>. Before a noun they are <code class="language-plaintext highlighter-rouge">VerbForm=Part</code>. Only -नाय words that have their own entry as nouns in the lexicon (साननाय, गाखोनाय) are tagged NOUN.</li>
+</ul>
+
+<h3 id="features">Features</h3>
+
+<p>Bare nouns get no Case and no Number: only an overt suffix produces a feature. Pronouns always carry Person, Number and Case.</p>
+
+<p><strong>Nominal features</strong></p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Suffix</th>
+      <th>Feature</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>-आ</td>
+      <td><code class="language-plaintext highlighter-rouge">Case=Nom</code></td>
+    </tr>
+    <tr>
+      <td>-खौ</td>
+      <td><code class="language-plaintext highlighter-rouge">Case=Acc</code></td>
+    </tr>
+    <tr>
+      <td>-नि</td>
+      <td><code class="language-plaintext highlighter-rouge">Case=Gen</code></td>
+    </tr>
+    <tr>
+      <td>-नो</td>
+      <td><code class="language-plaintext highlighter-rouge">Case=Dat</code></td>
+    </tr>
+    <tr>
+      <td>-आव, -नाव</td>
+      <td><code class="language-plaintext highlighter-rouge">Case=Loc</code></td>
+    </tr>
+    <tr>
+      <td>-निफ्राय</td>
+      <td><code class="language-plaintext highlighter-rouge">Case=Abl</code> “from”; <code class="language-plaintext highlighter-rouge">Case=Cmp</code> when it marks the standard of comparison</td>
+    </tr>
+    <tr>
+      <td>-निख्रुइ</td>
+      <td><code class="language-plaintext highlighter-rouge">Case=Cmp</code> “than”</td>
+    </tr>
+    <tr>
+      <td>-हा</td>
+      <td><code class="language-plaintext highlighter-rouge">Case=All</code> “towards”; <code class="language-plaintext highlighter-rouge">Case=Com</code> on pronouns (आंहा “with me, I have”)</td>
+    </tr>
+    <tr>
+      <td>-थिं, -निथिं</td>
+      <td><code class="language-plaintext highlighter-rouge">Case=Lat</code></td>
+    </tr>
+    <tr>
+      <td>-जों</td>
+      <td><code class="language-plaintext highlighter-rouge">Case=Ins</code></td>
+    </tr>
+    <tr>
+      <td>-सिम, -हालागै</td>
+      <td><code class="language-plaintext highlighter-rouge">Case=Ter</code> “up to”</td>
+    </tr>
+    <tr>
+      <td>-नायलाय, -नायखाय</td>
+      <td><code class="language-plaintext highlighter-rouge">Case=Cau</code> “because of” (on verbal nouns)</td>
+    </tr>
+    <tr>
+      <td>-फ्रोम</td>
+      <td><code class="language-plaintext highlighter-rouge">Case=Dis</code> “each”</td>
+    </tr>
+    <tr>
+      <td>-फोर</td>
+      <td><code class="language-plaintext highlighter-rouge">Number=Plur</code></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>When case suffixes stack, only the outermost one (the one that sets the word’s function) is annotated.</p>
+
+<p>Pronouns also use <code class="language-plaintext highlighter-rouge">Person</code> (1, 2, 3), <code class="language-plaintext highlighter-rouge">Number</code>, <code class="language-plaintext highlighter-rouge">PronType</code> (Prs, Dem, Int, Ind, Tot, Rel, Emp), <code class="language-plaintext highlighter-rouge">Reflex=Yes</code> (गाव “self”) and <code class="language-plaintext highlighter-rouge">Polite=Elev</code> (honorific -थां forms).</p>
+
+<p><strong>Verbal features</strong></p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Suffix</th>
+      <th>Feature</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>-ो</td>
+      <td><code class="language-plaintext highlighter-rouge">Tense=Pres</code></td>
+    </tr>
+    <tr>
+      <td>-बाय</td>
+      <td><code class="language-plaintext highlighter-rouge">Tense=Past</code></td>
+    </tr>
+    <tr>
+      <td>-गोन</td>
+      <td><code class="language-plaintext highlighter-rouge">Tense=Fut</code></td>
+    </tr>
+    <tr>
+      <td>-बायमोन</td>
+      <td><code class="language-plaintext highlighter-rouge">Tense=Pqp</code></td>
+    </tr>
+    <tr>
+      <td>-ोमोन</td>
+      <td><code class="language-plaintext highlighter-rouge">Aspect=Hab\|Tense=Past</code></td>
+    </tr>
+    <tr>
+      <td>-दों</td>
+      <td><code class="language-plaintext highlighter-rouge">Aspect=Prog</code></td>
+    </tr>
+    <tr>
+      <td>-सै</td>
+      <td><code class="language-plaintext highlighter-rouge">Aspect=Prosp</code></td>
+    </tr>
+    <tr>
+      <td>-बाव, -फिन “again”</td>
+      <td><code class="language-plaintext highlighter-rouge">Aspect=Iter</code></td>
+    </tr>
+    <tr>
+      <td>-आ</td>
+      <td><code class="language-plaintext highlighter-rouge">Polarity=Neg</code> (also -आखै <code class="language-plaintext highlighter-rouge">Tense=Past</code>, -आसै <code class="language-plaintext highlighter-rouge">Aspect=Prog</code>)</td>
+    </tr>
+    <tr>
+      <td>दा-</td>
+      <td><code class="language-plaintext highlighter-rouge">Mood=Imp\|Polarity=Neg</code></td>
+    </tr>
+    <tr>
+      <td>bare stem</td>
+      <td><code class="language-plaintext highlighter-rouge">Mood=Imp</code></td>
+    </tr>
+    <tr>
+      <td>-दʼ, -दो</td>
+      <td><code class="language-plaintext highlighter-rouge">Mood=Imp\|Polite=Form</code></td>
+    </tr>
+    <tr>
+      <td>-लाय (imperative)</td>
+      <td><code class="language-plaintext highlighter-rouge">Mood=Imp\|Urge=Yes</code> (see <a href="feat/Urge.html">Urge</a>)</td>
+    </tr>
+    <tr>
+      <td>-नि, -नोसै “let’s”</td>
+      <td><code class="language-plaintext highlighter-rouge">Mood=Jus</code></td>
+    </tr>
+    <tr>
+      <td>-गौ</td>
+      <td><code class="language-plaintext highlighter-rouge">Mood=Cnd</code></td>
+    </tr>
+    <tr>
+      <td>-थाव “might”</td>
+      <td><code class="language-plaintext highlighter-rouge">Mood=Pot</code></td>
+    </tr>
+    <tr>
+      <td>-नां</td>
+      <td><code class="language-plaintext highlighter-rouge">Mood=Nec</code></td>
+    </tr>
+    <tr>
+      <td>-थों</td>
+      <td><code class="language-plaintext highlighter-rouge">Mood=Opt</code></td>
+    </tr>
+    <tr>
+      <td>question particles (-ना, -दिया, -से, -थाय, …)</td>
+      <td><code class="language-plaintext highlighter-rouge">Mood=Int</code></td>
+    </tr>
+    <tr>
+      <td>-ला, -लिया “no longer”</td>
+      <td><code class="language-plaintext highlighter-rouge">Cess=Yes</code> (see <a href="feat/Cess.html">Cess</a>)</td>
+    </tr>
+    <tr>
+      <td>-जा</td>
+      <td><code class="language-plaintext highlighter-rouge">Voice=Pass</code></td>
+    </tr>
+    <tr>
+      <td>-हो (productive)</td>
+      <td><code class="language-plaintext highlighter-rouge">Voice=Cau</code></td>
+    </tr>
+    <tr>
+      <td>-लाय (reciprocal)</td>
+      <td><code class="language-plaintext highlighter-rouge">Voice=Rcp</code></td>
+    </tr>
+    <tr>
+      <td>-नो</td>
+      <td><code class="language-plaintext highlighter-rouge">VerbForm=Inf</code></td>
+    </tr>
+    <tr>
+      <td>-नानै, -ना</td>
+      <td><code class="language-plaintext highlighter-rouge">VerbForm=Conv</code></td>
+    </tr>
+    <tr>
+      <td>-बा, -ब्ला “if”</td>
+      <td><code class="language-plaintext highlighter-rouge">VerbForm=Conv\|Mood=Cnd</code></td>
+    </tr>
+    <tr>
+      <td>-नाय</td>
+      <td><code class="language-plaintext highlighter-rouge">VerbForm=Vnoun</code> or <code class="language-plaintext highlighter-rouge">VerbForm=Part</code></td>
+    </tr>
+    <tr>
+      <td>-यै</td>
+      <td><code class="language-plaintext highlighter-rouge">VerbForm=Part\|Polarity=Neg</code></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Finite verbs get <code class="language-plaintext highlighter-rouge">VerbForm=Fin</code>. Moods can combine (<code class="language-plaintext highlighter-rouge">Mood=Cnd,Nec</code> for -नांगौ, <code class="language-plaintext highlighter-rouge">Mood=Cnd,Pot</code> for -थावगौ).</p>
+
+<p><strong>Other features</strong></p>
+
+<ul>
+  <li><a href="feat/Clitic.html">Clitic</a>: focus and emphasis particles attached to any word, valued by the particle’s roman form (<code class="language-plaintext highlighter-rouge">Clitic=Bw</code> for -बो “also, even”, <code class="language-plaintext highlighter-rouge">Clitic=Nw</code> for emphatic -नो, <code class="language-plaintext highlighter-rouge">Clitic=Sw</code> for -सो, and so on).</li>
+  <li>Nominal predicates take the verbal suffixes they carry, for example -मोन <code class="language-plaintext highlighter-rouge">Tense=Past</code> on a noun predicate.</li>
+  <li><code class="language-plaintext highlighter-rouge">Degree=Cmp</code> (-सिन), <code class="language-plaintext highlighter-rouge">NumType=Ord</code>, <code class="language-plaintext highlighter-rouge">Foreign=Yes</code>, <code class="language-plaintext highlighter-rouge">Abbr=Yes</code>, <code class="language-plaintext highlighter-rouge">Typo=Yes</code>.</li>
+</ul>
+
+<h2 id="syntax">Syntax</h2>
+
+<h3 id="core-arguments">Core arguments</h3>
+
+<ul>
+  <li>Word order is SOV. Arguments can drop, and order can vary for topic and focus.</li>
+  <li>The subject is unmarked or nominative -आ, and attaches as <code class="language-plaintext highlighter-rouge">nsubj</code>. A verbal-noun subject with clausal dependents of its own is <code class="language-plaintext highlighter-rouge">csubj</code>.</li>
+  <li>The direct object is unmarked or accusative -खौ, and attaches as <code class="language-plaintext highlighter-rouge">obj</code>. With two -खौ objects on one verb, the recipient or person is <code class="language-plaintext highlighter-rouge">iobj</code> and the theme is <code class="language-plaintext highlighter-rouge">obj</code>.</li>
+  <li>Dative, locative and other case-marked nominals, and nouns with a postposition, are <code class="language-plaintext highlighter-rouge">obl</code>. Dative pronouns (नोंनो “to you”) are <code class="language-plaintext highlighter-rouge">obl</code> too.</li>
+  <li>In a passive (suffix -जा, or V-नाय + जा with <code class="language-plaintext highlighter-rouge">aux:pass</code>), a nominative-marked patient is <code class="language-plaintext highlighter-rouge">nsubj:pass</code> (or <code class="language-plaintext highlighter-rouge">csubj:pass</code>), while an unmarked or -खौ patient stays <code class="language-plaintext highlighter-rouge">obj</code>.</li>
+</ul>
+
+<h3 id="nonverbal-clauses">Nonverbal clauses</h3>
+
+<ul>
+  <li>Equational clauses have no copula: बे आंनि बिजाब “this is my book” has root बिजाब, बे <code class="language-plaintext highlighter-rouge">nsubj</code>, आंनि <code class="language-plaintext highlighter-rouge">nmod</code>.</li>
+  <li>Existence, location and possession use the verb दं “be present, have” as the full predicate and root (आंहा बिजाब दं “I have a book”). Its negative is the verb गैया “not exist”. जा “become” is a full predicate too. The negative identity predicate नङा “is not” (lemma नं) is VERB.</li>
+</ul>
+
+<h3 id="other-constructions">Other constructions</h3>
+
+<ul>
+  <li><strong>Light verbs:</strong> a noun plus a light verb (mainly खालाम “do”, and also हो “give” and a few others) is annotated with the noun as <code class="language-plaintext highlighter-rouge">compound:lvc</code> on the verb (आराम खालाम “rest”, पेमेन्ट खालाम “pay”). If the noun has its own determiner, numeral or -खौ, it is <code class="language-plaintext highlighter-rouge">obj</code> instead.</li>
+  <li><strong>Complement clauses:</strong> “think / know / hope that …”: the complement verb is <code class="language-plaintext highlighter-rouge">ccomp</code>, and दि “that” is <code class="language-plaintext highlighter-rouge">mark</code>. A quote is the <code class="language-plaintext highlighter-rouge">ccomp</code> of होनना “saying”, which is <code class="language-plaintext highlighter-rouge">advcl</code> on the main verb.</li>
+  <li><strong>Infinitives</strong> in -नो are <code class="language-plaintext highlighter-rouge">xcomp</code> of the governing verb (सालायनो हागोन “will be able to drive”). With थाखाय “in order to” they are <code class="language-plaintext highlighter-rouge">advcl</code>.</li>
+  <li><strong>Converbs</strong> (-नानै, -ब्ला) are <code class="language-plaintext highlighter-rouge">advcl</code>.</li>
+  <li><strong>Clause linking:</strong> clauses joined by a comma or placed side by side are <code class="language-plaintext highlighter-rouge">parataxis</code>. Clauses joined by आरो “and” or नाथाय “but” are <code class="language-plaintext highlighter-rouge">conj</code> with <code class="language-plaintext highlighter-rouge">cc</code>.</li>
+  <li><strong>Reduplication</strong> (जुदा जुदा “different”, गेजेर गेजेर “in between”): the second copy is <code class="language-plaintext highlighter-rouge">compound:redup</code> on the first.</li>
+  <li><strong>Names:</strong> the first word heads, and the rest are <code class="language-plaintext highlighter-rouge">flat</code>.</li>
+  <li><strong>Vocatives</strong> are <code class="language-plaintext highlighter-rouge">vocative</code>. A left-dislocated topic resumed by a pronoun is <code class="language-plaintext highlighter-rouge">dislocated</code>.</li>
+</ul>
+
+<h3 id="relations-used">Relations used</h3>
+
+<p><code class="language-plaintext highlighter-rouge">nsubj</code>, <code class="language-plaintext highlighter-rouge">nsubj:pass</code>, <code class="language-plaintext highlighter-rouge">csubj</code>, <code class="language-plaintext highlighter-rouge">csubj:pass</code>, <code class="language-plaintext highlighter-rouge">obj</code>, <code class="language-plaintext highlighter-rouge">iobj</code>, <code class="language-plaintext highlighter-rouge">obl</code>, <code class="language-plaintext highlighter-rouge">ccomp</code>, <code class="language-plaintext highlighter-rouge">xcomp</code>, <code class="language-plaintext highlighter-rouge">advcl</code>, <code class="language-plaintext highlighter-rouge">advmod</code>, <code class="language-plaintext highlighter-rouge">aux</code>, <code class="language-plaintext highlighter-rouge">aux:pass</code>, <code class="language-plaintext highlighter-rouge">mark</code>, <code class="language-plaintext highlighter-rouge">nmod</code>, <code class="language-plaintext highlighter-rouge">amod</code>, <code class="language-plaintext highlighter-rouge">acl</code>, <code class="language-plaintext highlighter-rouge">acl:relcl</code>, <code class="language-plaintext highlighter-rouge">det</code>, <code class="language-plaintext highlighter-rouge">nummod</code>, <code class="language-plaintext highlighter-rouge">clf</code>, <code class="language-plaintext highlighter-rouge">case</code>, <code class="language-plaintext highlighter-rouge">appos</code>, <code class="language-plaintext highlighter-rouge">conj</code>, <code class="language-plaintext highlighter-rouge">cc</code>, <code class="language-plaintext highlighter-rouge">parataxis</code>, <code class="language-plaintext highlighter-rouge">discourse</code>, <code class="language-plaintext highlighter-rouge">vocative</code>, <code class="language-plaintext highlighter-rouge">dislocated</code>, <code class="language-plaintext highlighter-rouge">orphan</code>, <code class="language-plaintext highlighter-rouge">compound</code>, <code class="language-plaintext highlighter-rouge">compound:lvc</code>, <code class="language-plaintext highlighter-rouge">compound:redup</code>, <code class="language-plaintext highlighter-rouge">flat</code>, <code class="language-plaintext highlighter-rouge">fixed</code>, <code class="language-plaintext highlighter-rouge">punct</code>, <code class="language-plaintext highlighter-rouge">root</code>.</p>
+
+<h2 id="treebanks">Treebanks</h2>
+
+<p>There is 1 Bodo UD treebank:</p>
+
+<ul>
+  <li><a href="../treebanks/brx_bdt/index.html">Bodo-BDT</a></li>
+</ul>
+
+      </div>
+
+<!-- support for embedded visualizations -->
+<script type="text/javascript">
+    var root = '../'; // filled in by jekyll
+    head.js(
+        // We assume that external libraries such as jquery.min.js have already been loaded outside!
+        // (See _layouts/base.html.)
+
+        // brat helper modules
+        root + 'lib/brat/configuration.js',
+        root + 'lib/brat/util.js',
+        root + 'lib/brat/annotation_log.js',
+        root + 'lib/ext/webfont.js',
+        // brat modules
+        root + 'lib/brat/dispatcher.js',
+        root + 'lib/brat/url_monitor.js',
+        root + 'lib/brat/visualizer.js',
+
+        // embedding configuration
+        root + 'lib/local/config.js',
+        // project-specific collection data
+        root + 'lib/local/collections.js',
+
+        // Annodoc
+        root + 'lib/annodoc/annodoc.js',
+
+        // NOTE: non-local libraries
+        'https://spyysalo.github.io/conllu.js/conllu.js'
+    );
+
+    var webFontURLs = [
+//        root + 'static/fonts/Astloch-Bold.ttf',
+        root + 'static/fonts/PT_Sans-Caption-Web-Regular.ttf',
+        root + 'static/fonts/Liberation_Sans-Regular.ttf'
+    ];
+
+    var setupTimeago = function() {
+        jQuery("time.timeago").timeago();
+    };
+
+    head.ready(function() {
+        setupTimeago();
+
+        // mark current collection (filled in by Jekyll)
+        Collections.listing['_current'] = 'brx';
+
+	// perform all embedding and support functions
+	Annodoc.activate(Config.bratCollData, Collections.listing);
+    });
+</script>
+
+
+      <div id="footer">
+          <p class="footer-text">&copy; 2014–2024
+            <a href="http://universaldependencies.org/introduction.html#contributors" style="color:gray">Universal Dependencies contributors</a>.
+            Site powered by <a href="http://spyysalo.github.io/annodoc" style="color:gray">Annodoc</a> and <a href="http://brat.nlplab.org/" style="color:gray">brat</a></p>.
+      </div>
+    </div>
+  </body>
+</html>
