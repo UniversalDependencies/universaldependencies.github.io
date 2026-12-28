@@ -78,25 +78,60 @@
                 root + 'lib/ext/jquery.address.min.js'
             );
         </script>
-        <h2><code>compound:bv</code>: bahuvrīhi compound</h2>
+        <h2><code>compound:bv</code>: bahuvrīhi compound prefix</h2>
 
-<p>Bahuvrīhi compounds are exocentric compounds indicating a possessive relationship:</p>
+<p>Bahuvrīhi compounds are exocentric compounds indicating a possessive relationship.</p>
 
-<pre><code class="language-sdparse">sa- devake \n with gods
+<p>Take <em>sadevamanusse loke</em> (“in the world with gods and men”) as a prototypical example:</p>
 
-compound:bv(devake, sa-)
-compound:bv(gods, with)
+<pre><code class="language-sdparse">sa-/ADP deva-/NOUN manusse/NOUN[Bahuvrihi=Yes] loke/NOUN \n with gods-and men in-world
+
+compound:bv(manusse, sa-)
+compound:dv(manusse, deva-)
+nmod:bahuv(loke, manusse)
+compound:bv(men, with)
+compound:dv(men, gods-and)
+nmod:bahuv(in-world, men)
 </code></pre>
 
-<p>A negative possessive relationship would also be <em>bahuvrīhi</em>:</p>
+<p>Notice that the compound head here is a <code class="language-plaintext highlighter-rouge">NOUN</code> with an <a href="">nmod:bahuv</a> relation to the noun it is describing.</p>
 
-<pre><code class="language-sdparse">nip- purisehi \n without men
+<p>A privative relationship is also bahuvrīhi, as in <em>nirāyattavuttī</em> (“independent”):</p>
 
-compound:bv(purisehi, nip-)
-compound:bv(men, without)
+<pre><code class="language-sdparse">nir-/ADP āyatta-/ADJ vuttī/NOUN[Bahuvrihi=Yes] \n without dependent livelihood
+
+compound:bv(vuttī, nir-)
+compound:kd(vuttī, āyatta-)
+compound:bv(livelihood, without)
+compound:kd(livelihood, dependent)
 </code></pre>
 
-<p>We still mark the heads as <code class="language-plaintext highlighter-rouge">NOUN</code>s (or whatever they are) rather than changing them to <code class="language-plaintext highlighter-rouge">ADJ</code>.</p>
+<p>We <strong>only</strong> use the <code class="language-plaintext highlighter-rouge">compound:bv</code> relation in split (MWT) bahuvrīhi compounds on the prefixes <strong><em>sa-</em></strong> (with) and <strong><em>nir-</em></strong>/<em>ni-</em>/<em>nip-</em>/etc. (without).
+Other leading members, such as <em>bahu-</em> (many) or <em>vigata-</em> (gone), are not directly in a bahuvrīhi relationship with their head.</p>
+
+<p>For example, take the sentence <em>Ariyasāvako āgataphalo</em> (“The noble disciple [has] the arrived fruit.”):</p>
+
+<pre><code class="language-sdparse">Ariya-/ADJ sāvako/NOUN āgata-/VERB phalo/NOUN[Bahuvrihi=Yes] \n noble disciple arrived fruit
+
+compound:kd(sāvako, Ariya-)
+nsubj(phalo, sāvako)
+compound:kd(phalo, āgata-)
+
+compound:kd(disciple, noble)
+nsubj(fruit, disciple)
+compound:kd(fruit, arrived)
+</code></pre>
+
+<p>In this sentence, the relationship between <em>āgata</em> and <em>phalo</em> is descriptive (<a href="../dep/compound-kd.html"><code class="language-plaintext highlighter-rouge">compound:kd</code></a>) just as the relationship between <em>ariya</em> and <em>sāvako</em> is.
+<em>Āgataphalo</em> is bahuvrīhi because of its use, not its internal relation, so the prefix does not receive the <code class="language-plaintext highlighter-rouge">compound:bv</code> deprel.</p>
+
+<p>As the above sentence shows, the <code class="language-plaintext highlighter-rouge">nmod:bahuv</code> deprel also cannot always mark a compound as bahuvrīhi.
+This is why we always place <a href="../feat/Bahuvrihi.html">the <code class="language-plaintext highlighter-rouge">Bahuvrihi=Yes</code> feature</a> on the head of the compound.
+That feature alone is the canonical marker of whether a compound should be read as a bahuvrīhi.</p>
+
+<p><strong>Note</strong> that many terms in <em>sa-</em> and <em>nir-</em> are lexicalized as adjectives already and thus don’t need to be analyzed as productive bahuvrīhi compounds at all.
+Words like <em>sadevaka</em> (“inhabited by gods”), <em>nittaṇha</em> (“freed from craving”), etc. have their own headwords in the <em>Dictionary of Pāli</em> and can be given as <code class="language-plaintext highlighter-rouge">ADJ</code> lemmas directly.
+Such words don’t need the <code class="language-plaintext highlighter-rouge">Bahuvrihi=Yes</code> feature nor the <code class="language-plaintext highlighter-rouge">nmod:bahuv</code> deprel as they are no longer nouns at all (their etymology notwithstanding).</p>
 
 <!-- Interlanguage links updated Út 10. listopadu 2026, 22:38:30 CET -->
 
